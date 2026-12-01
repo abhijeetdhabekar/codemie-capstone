@@ -9,6 +9,7 @@ import CartPage from './pages/CartPage';
 import CheckoutPage from './pages/CheckoutPage';
 import OrderHistoryPage from './pages/OrderHistoryPage';
 import OrderDetailsPage from './pages/OrderDetailsPage';
+import WishlistPage from './pages/WishlistPage';
 import NotFoundPage from './pages/NotFoundPage';
 import { PrivateRoute, AdminRoute } from './components/RouteGuards';
 import AdminLayout from './pages/admin/AdminLayout';
@@ -31,6 +32,7 @@ export default function App() {
             <Route path="/checkout" element={<CheckoutPage />} />
             <Route path="/orders" element={<OrderHistoryPage />} />
             <Route path="/orders/:id" element={<OrderDetailsPage />} />
+            <Route path="/wishlist" element={<WishlistPage />} />
           </Route>
 
           <Route element={<AdminRoute />}>
