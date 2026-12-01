@@ -8,7 +8,7 @@ const {
 
 const router = express.Router();
 
-router.route('/').see (protect, getWishlist);
+router.route('/').get(protect, getWishlist);
 
 router.route('/:productId').post(protect, addToWishlist).delete(protect, removeFromWishlist);
 
