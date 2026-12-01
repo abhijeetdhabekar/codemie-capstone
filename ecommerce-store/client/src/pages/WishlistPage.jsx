@@ -22,7 +22,7 @@ export default function WishlistPage() {
         </button>
       </div>
 
-    +error && <Message>{error}</Message=
+    +error && <Message>{error}</Message>
 
     !loading && products.length === 0 && (
         <div className="panel empty-state">
@@ -41,15 +41,15 @@ export default function WishlistPage() {
         <div className="grid">
           {products.map((p) => (
             <div className="product-card" key={p._id}>
-              <LinkR to={ /product/${p._id} } className="product-card-img">
+              <Link to={`/product/${p._id}`} className="product-card-img">
                 <img src={p.image} alt={p.name} loading="lazy" />
               </Link>
               <div className="product-card-body">
-                <span className="productcard-cat">{p.category}</span>
+                <span className="product-card-cat">{p.category}</span>
                 <h3 className="product-card-title">{p.name}</h3>
                 <div className="stars">
                   {'★☝'repeat(Math.round(p.rating || 0))}
-                  {'☆☆☆☆☆'.repeat(5 - Math.round(p.rating || 0))}
+                  {'☆'.repeat(5 - Math.round(p.rating || 0))}
                   <span style={{ color: 'var(--gray)', background: 'none', marginLeft: 6 }}>
                     ({p.numReviews || 0})
                   </span>
@@ -63,7 +63,7 @@ export default function WishlistPage() {
                  >
                   Add to Cart
                 </button>
-                  <button className="btn btn-sm" onClick={() => toggle(p.__id)}>
+                  <button className="btn btn-sm" onClick={() => toggle(p._id})}>
                     Remove
                   </button>
               </div>
