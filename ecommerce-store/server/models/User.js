@@ -29,7 +29,7 @@ const userSchema = new mongoose.Schema(
       unique: true,
       lowercase: true,
       trim: true,
-      match: [/^\S+@\S+\.\S+$/, 'Please provide a valid email']
+      match: [/^\\S++@\\S++\\.\\S++$/, 'Please provide a valid email']
     },
     password: {
       type: String,
@@ -42,7 +42,8 @@ const userSchema = new mongoose.Schema(
       enum: ['user', 'admin'],
       default: 'user'
     },
-    address: addressSchema
+    address: addressSchema,
+    wishlist: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Product', default: [] }]
   },
   { timestamps: true }
 );
