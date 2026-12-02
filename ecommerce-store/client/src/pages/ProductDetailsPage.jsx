@@ -5,6 +5,7 @@ import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import Loader from '../components/Loader';
 import Message from '../components/Message';
+import { useWishlist } from '../context/WishlistContext';
 
 export default function ProductDetailsPage() {
   const { id } = useParams();
@@ -39,6 +40,18 @@ export default function ProductDetailsPage() {
     load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
+
+  const { isSaved, toggle } = useWishlist();
+const saved = isSaved(id);
+
+const onToggleWishlist = async () => {
+  if (!user) return navigate('/login');
+  try {
+    await toggle(id);
+  } catch {
+    // ignore
+  }
+};
 
   const handleAddToCart = () => {
     addToCart(product, qty);
@@ -88,7 +101,20 @@ export default function ProductDetailsPage() {
           <p className="product-card-price" style={{ fontSize: '2rem' }}>
             ₹{product.price.toLocaleString('en-IN')}
           </p>
-          <p style={{ margin: '16px 0', color: 'var(--gray)' }}>{product.description}</p>
+
+          {user && (
+            <button
+              className={`btn btn-sm ${saved ? 'btn-lime' : ''}`}
+              style={{ marginTop: 12 }}
+              onClick={onToggleWishlist}
+            >
+              {saved ? 'Saved' : 'Save for later'}
+            </button>
+          )}
+
+          <p style={{ margin: '16px 0', color: 'var(--gray)' }}>
+            {product.description}
+          </p>
 
           <div className="panel" style={{ marginTop: 20 }}>
             <div className="flex-between">
