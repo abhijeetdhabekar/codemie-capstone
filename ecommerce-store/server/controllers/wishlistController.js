@@ -15,7 +15,7 @@ const getWishlist = asyncHandler(async (req, res) => {
   });
 
   const products = (user?.wishlist || [])
-    .filter((p) => parseBoolean(p)) // filter out null populates (if a product was deleted)
+    .filter(Boolean) // filter out null populates (if a product was deleted)
     .map((Prod) => Prod);
 
   res.json({

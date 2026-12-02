@@ -45,7 +45,7 @@ export function WishlistProvider({ children }) {
   }, [refresh]);
 
   const isSaved = useCallback(
-    (productId) => savedIds. has(productId),
+    (productId) => savedIds.has(productId),
     [savedIds]
   );
 

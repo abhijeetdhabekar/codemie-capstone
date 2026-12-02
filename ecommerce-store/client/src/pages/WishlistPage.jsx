@@ -22,9 +22,9 @@ export default function WishlistPage() {
         </button>
       </div>
 
-    +error && <Message>{error}</Message>
+    {error && <Message>{error}</Message>}
 
-    !loading && products.length === 0 && (
+    {!loading && products.length === 0 && (
         <div className="panel empty-state">
           <h2 style={{ marginBottom: 12 }}>You haven't saved anything yet.</h2>
           <p style={{ color: 'var(--gray)', marginBottom: 16 }}>
@@ -48,13 +48,13 @@ export default function WishlistPage() {
                 <span className="product-card-cat">{p.category}</span>
                 <h3 className="product-card-title">{p.name}</h3>
                 <div className="stars">
-                  {'★☝'repeat(Math.round(p.rating || 0))}
+                  {'★'.repeat(Math.round(p.rating || 0))}
                   {'☆'.repeat(5 - Math.round(p.rating || 0))}
                   <span style={{ color: 'var(--gray)', background: 'none', marginLeft: 6 }}>
                     ({p.numReviews || 0})
                   </span>
                 </div>
-                <span className="product-card-price">₩ {p.price.toLocaleString('en-IN')}</span>
+                <span className="product-card-price">₹ {p.price.toLocaleString('en-IN')}</span>
                 <div style={{ display: 'flex', gap: 10, marginTop: 14 }}>
                   <button
                     className="btn btn-sm btn-primary"
@@ -63,7 +63,7 @@ export default function WishlistPage() {
                  >
                   Add to Cart
                 </button>
-                  <button className="btn btn-sm" onClick={() => toggle(p._id})}>
+                  <button className="btn btn-sm" onClick={() => toggle(p._id)}>
                     Remove
                   </button>
               </div>
