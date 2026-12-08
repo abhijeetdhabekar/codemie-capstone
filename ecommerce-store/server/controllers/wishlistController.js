@@ -1,22 +1,31 @@
 const asyncHandler = require('express-async-handler');
 const mongoose = require('mongoose');
 const User = require('../models/User');
-const Product = require('../models/Product');
 
-// @desc    List wishlist items for logged-in user
+// @memo EMPCDMETST0-74639 / EPMCDMETST-74642
+// Wishlist API: list/add/remove for authenticated user
+
+// @desc  List wishlist items for logged-in user (summaries)
 // @route   GET /api/wishlist
 // @access  Private
 const getWishlist = asyncHandler(async (req, res) => {
-  const user = await User.findById(req.user._id).populate('wishlist');
+  const user = await User.findById(req.user._id).populate({
+    path: 'wishlist',
+    select: '_id name price image category rating numReviews countInStock'
+  });
 
-  res.json( {
+  const products = (user?.wishlist || [])
+    .filter(Boolean) // filter out null populates (if a product was deleted)
+    .map((Prod) => Prod);
+
+  res.json({
     success: true,
-    count: user?.wishlist?.length || 0,
-    wishlist: user?.wishlist || []
+    count: products.length,
+    products
   });
 });
 
-// @desc    Add product to wishlist (idempotent)
+// @desc   Add product to wishlist (idempotent, noDuplicates)
 // @route   POST /api/wishlist/:productId
 // @access  Private
 const addToWishlist = asyncHandler(async (req, res) => {
@@ -27,26 +36,20 @@ const addToWishlist = asyncHandler(async (req, res) => {
     throw new Error('Invalid productId');
   }
 
-  const product = await Product.findById(productId);
-  if (!product) {
-    res.status(404);
-    throw new Error('Product not found');
-  }
   await User.updateOne(
     { _id: req.user._id },
-    { $addToSet: { wishlist: product._id } }
+    { $addToSet: { wishlist: productId } }
   );
 
-  const user = await User.findById(req.user._id).populate('wishlist');
+  const user = await User.findById(req.user._id).select('wishlist');
 
   res.json( {
     success: true,
-    count: user?.wishlist?.length || 0,
-    wishlist: user?.wishlist || []
+    savedProductIds: (user?.wishlist || []).map((id) => id.toString())
   });
 });
 
-// @desc    Remove product from wishlist (idempotent)
+// @desc   Remove product from wishlist (idempotent)
 // @route   DELETE /api/wishlist/:productId
 // @access  Private
 const removeFromWishlist = asyncHandler(async (req, res) => {
@@ -57,22 +60,16 @@ const removeFromWishlist = asyncHandler(async (req, res) => {
     throw new Error('Invalid productId');
   }
 
-  const product = await Product.findById(productId);
-  if (!product) {
-    res.status(404);
-    throw new Error('Product not found');
-  }
   await User.updateOne(
     { _id: req.user._id },
-    { $pull: { wishlist: product._id } }
+    { $pull: { wishlist: productId } }
   );
 
-  const user = await User.findById(req.user._id).populate('wishlist');
+  const user = await User.findById(req.user._id).select('wishlist');
 
   res.json({
     success: true,
-    count: user?.wishlist?.length || 0,
-    wishlist: user?.wishlist || []
+    savedProductIds: (user?.wishlist || []).map((id) => id.toString())
   });
 });
 
